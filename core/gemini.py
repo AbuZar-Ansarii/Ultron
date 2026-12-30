@@ -66,6 +66,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import sys
 import time
 import threading
@@ -297,7 +298,11 @@ def _cooling(model: str) -> bool:
 
 
 def api_key(refresh: bool = False) -> str:
-    """The Gemini key from config/api_keys.json. Cached; never raises."""
+    """Prefer GEMINI_API_KEY; cache the local config fallback. Never raises."""
+    environment_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if environment_key:
+        return environment_key
+
     global _cached_key
     with _key_lock:
         if _cached_key is not None and not refresh:

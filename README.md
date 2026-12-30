@@ -44,10 +44,15 @@ pip install -r requirements.txt
 ```
 
 ### 2. Configure API Key
-Create or edit `config/api_keys.json` with your free [Google Gemini API Key](https://aistudio.google.com/app/apikey) (or copy from `config/api_keys.json.example`):
+Set `GEMINI_API_KEY` in the environment before launching Ultron. On Windows PowerShell, set it for the current terminal session:
+```powershell
+$env:GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
+```
+For a persistent Windows user variable, run `[Environment]::SetEnvironmentVariable("GEMINI_API_KEY", "YOUR_GEMINI_API_KEY", "User")` and restart the terminal. On macOS or Linux, use `export GEMINI_API_KEY="YOUR_GEMINI_API_KEY"`. Keep the actual key out of tracked files.
+
+Non-secret provider and voice settings can remain in the git-ignored `config/api_keys.json` (copy the example if needed):
 ```json
 {
-  "gemini_api_key": "YOUR_GEMINI_API_KEY",
   "provider": "gemini",
   "model": "models/gemini-2.0-flash-exp",
   "ultron_voice_warp": true,
@@ -156,7 +161,7 @@ Ultron/
 │   └── workspace_recall.db   # FTS5 neural memory database (local & encrypted)
 └── config/
     ├── api_keys.json.example # Safe configuration template
-    └── api_keys.json         # API keys and provider preferences (git-ignored)
+    └── api_keys.json         # Local provider and app preferences (git-ignored)
 ```
 
 ---

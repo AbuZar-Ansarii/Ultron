@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -44,7 +45,8 @@ def load_api_keys() -> dict:
         return {}
 
 def get_gemini_key() -> str | None:
-    return load_api_keys().get("gemini_api_key")
+    environment_key = os.getenv("GEMINI_API_KEY", "").strip()
+    return environment_key or load_api_keys().get("gemini_api_key")
 
 def get_ai_provider() -> str:
     """Return configured AI provider ('gemini', 'ollama', 'gpt', 'nvidia_nim', 'opencode_zen', 'claude', 'deepseek', etc.)"""
@@ -72,8 +74,12 @@ def get_ai_model() -> str:
 
 def get_provider_key(provider: str = "") -> str:
     """Retrieve the API key for the specified provider (or the active provider if empty)."""
-    cfg = load_api_keys()
     p = (provider or get_ai_provider() or "gemini").lower()
+    if p == "gemini":
+        environment_key = os.getenv("GEMINI_API_KEY", "").strip()
+        if environment_key:
+            return environment_key
+    cfg = load_api_keys()
     return (
         cfg.get(f"{p}_api_key") or
         cfg.get(f"{p}_key") or
